@@ -1,3 +1,3 @@
 Welcome to the stop-it wiki!
 
-Please check out the [[How it works]] and the [[Player support]] page for more information.
+Please check out the [[How it works]] and the [[Playback support]] page for more information.
