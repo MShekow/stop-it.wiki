@@ -13,6 +13,24 @@ While almost all players implement basic features of the [Media API](https://dev
 |          |         |                             |                              |                |
 
 # Unsupported apps
+## YouTube
+The YouTube app neither provides the Media ID nor a media URL.
+
+Workaround: after a bookmark was created, *Stop It!* could try to make a HTTP request to the YouTube search API, providing the `mediaMetadata.getString(MediaMetadataCompat.METADATA_KEY_TITLE)`, and filter for the result that has the exact same duration as the one given in the audio track's meta-data. This way, we can retrieve the YouTube video ID. Starting the playback for a bookmark could then be done by simply launching an intent with an URL such as `https://youtu.be/<video-id>?t=<seconds>`
+
+## Spotify
+
+The Spotify Android app provides the *playlist* ID in the `METADATA_KEY_MEDIA_ID` field, which is not very helpful. We would need the *track* ID instead.
+
+Workarounds:
+1. Use the [Spotify Android SDK](https://developer.spotify.com/documentation/android/) to obtain the precise meta-data (track ID), and to start playback.
+2. Make HTTP request to Spotify's Web APIs (which would require *Stop It!* to ask for the user's Spotify credentials, which is less than ideal), querying the playlist APIs for the list of tracks, filtering by the title of the song to get the song's ID.
 
 # Apps still to be tested
 ...
+
+# How to test audio apps yourself
+Using the [Media Controller test](https://github.com/googlesamples/android-media-controller) app you can easily test it yourself. However, you need to make a few modifications:
+1. By default, the app starts with an Android TV UI which is barely usable on phones. Go to the `AndroidManifest.xml` and remove `<action android:name="android.intent.action.MAIN" />` from the `.tv.TvLauncherActivity` activity.
+2. In the `MediaAppControllerActivity` in `fetchMediaInfo()` add the lines `addMediaInfo(mediaInfos, "Media ID", mediaMetadata.getString(MediaMetadataCompat.METADATA_KEY_MEDIA_ID));` and `addMediaInfo(mediaInfos, "Media URI", mediaMetadata.getString(MediaMetadataCompat.METADATA_KEY_MEDIA_URI));`
+3. After you installed the app for the first time, click the settings button at the top and grant notification access to the app.
