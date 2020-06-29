@@ -9,8 +9,11 @@ While almost all players implement basic features of the [Media API](https://dev
 | App name | Package | Supports play from media ID | Supports play from meta-data | Last tested on |
 |----------|---------|-----------------------------|------------------------------|----------------|
 | PocketCasts | au.com.shiftyjelly.pocketcasts | Yes |    ??                      | 2020-06-25     |
+| Castbox    | fm.castbox.audiobook.radio.podcast  |  No          | Track name    |  2020-06-25    |
 |          |         |                             |                              |                |
-|          |         |                             |                              |                |
+
+Remarks:
+* Castbox: the meta-data provide a lot of data, including a media ID and media URL, and claims that playback from those is possible. However, that is not actually true. The only thing that seems to work is `playFromSearch()`, providing the track name.
 
 # Unsupported apps
 ## YouTube
@@ -27,7 +30,12 @@ Workarounds:
 2. Make HTTP request to Spotify's Web APIs (which would require *Stop It!* to ask for the user's Spotify credentials, which is less than ideal), querying the playlist APIs for the list of tracks, filtering by the title of the song to get the song's ID.
 
 # Apps still to be tested
-...
+* Soundcloud
+* Google Play Music
+* AIMP
+* Google Podcasts
+* Podcast Addict
+* Podbean
 
 # How to test audio apps yourself
 Using the [Media Controller test](https://github.com/googlesamples/android-media-controller) app you can easily test it yourself. However, you need to make a few modifications:
