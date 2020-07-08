@@ -23,11 +23,9 @@ Workaround: after a bookmark was created, *Stop It!* could try to make a HTTP re
 
 ## Spotify
 
-The Spotify Android app provides the *playlist* ID in the `METADATA_KEY_MEDIA_ID` field, which is not very helpful. We would need the *track* ID instead.
+The `MediaController` of the Spotify app does not react to any `playFromXYZ()` calls. And even if it did, Spotify only provides the *playlist* ID in the `METADATA_KEY_MEDIA_ID` field, which is not very helpful. We would need the *track* ID instead.
 
-Workarounds:
-1. Use the [Spotify Android SDK](https://developer.spotify.com/documentation/android/) to obtain the precise meta-data (track ID), and to start playback.
-2. Make HTTP request to Spotify's Web APIs (which would require *Stop It!* to ask for the user's Spotify credentials, which is less than ideal), querying the playlist APIs for the list of tracks, filtering by the title of the song to get the song's ID.
+Workaround: use the [Spotify Android SDK](https://developer.spotify.com/documentation/android/) to obtain the precise meta-data (track ID), and to start playback.
 
 # Apps still to be tested
 * Soundcloud
